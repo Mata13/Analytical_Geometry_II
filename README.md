@@ -30,12 +30,26 @@ Este README es dos cosas a la vez:
 |---|---|---|---|---|
 | 1 | `conica_visualizer` | Cónicas y ecuación general | Grafica una elipse, una hipérbola y una parábola a partir de `Ax² + Bxy + Cy² + Dx + Ey + F = 0` | `elipse.png`, `hiperbola.png`, `parabola.png` |
 | 2 | `conica_animacion` | Excentricidad y definición foco-directriz | Animación que transforma un círculo en elipse, parábola e hipérbola, mostrando que `PF / PD = e` | `conicas.gif` |
+| 3 | `parcial3_visualizer` | Elipsoide de revolución (Parcial 3, problema 3) | Diagramas de fase del elipsoide con cortes `y = c` y `z = c` | `elipsoide_fase_y.png`, `elipsoide_fase_z.png` |
+| 4 | [`parcial3_animacion`](parcial3_animacion/README.md) | Superficies de revolución y curvas de nivel (Parcial 3 completo) | Anima los 5 problemas: superficie 3D girando, plano de corte que la recorre y diagrama de fase que se va formando | `salida/problemaN.gif` y un PNG por inciso |
 
 > ✏️ **Cada vez que termine un ejercicio nuevo, agrego una fila a esta tabla.**
 
 ---
 
 ## 🖼️ Galería
+
+### 🌀 Parcial 3: superficies de revolución y sus diagramas de fase
+
+![Parcial 3 · Silla de montar con sus curvas de nivel](parcial3_animacion/salida/problema5.gif)
+
+| Cono · cortes z = c | Elipsoide · cortes y = c | Hiperboloide · cortes z = c |
+|---|---|---|
+| ![Cono](parcial3_animacion/salida/problema2_c.png) | ![Elipsoide](parcial3_animacion/salida/problema3_b.png) | ![Hiperboloide](parcial3_animacion/salida/problema4_c.png) |
+
+> 👉 La solución completa de los 5 problemas, con todas las animaciones, está en el [README del Parcial 3](parcial3_animacion/README.md).
+
+### 📐 Cónicas
 
 ![Animación de cónicas por excentricidad](conica_animacion/conicas.gif)
 
@@ -63,10 +77,20 @@ Analytical_Geometry_II/
 │   └── src/
 │       └── main.rs       ← El código
 │
-└── conica_animacion/     ← Ejercicio 2
+├── conica_animacion/     ← Ejercicio 2
+│   ├── Cargo.toml
+│   └── src/
+│       └── main.rs
+│
+├── parcial3_visualizer/  ← Ejercicio 3
+│   └── ...
+│
+└── parcial3_animacion/   ← Ejercicio 4
     ├── Cargo.toml
-    └── src/
-        └── main.rs
+    ├── README.md         ← Cada ejercicio grande puede tener su propio README
+    ├── src/
+    │   └── main.rs
+    └── salida/           ← Imágenes y GIFs que genera el programa
 ```
 
 **¿Para qué sirve el workspace?**
@@ -84,6 +108,8 @@ Se ve así. La lista `members` tiene el nombre de cada carpeta de ejercicio:
 members = [
     "conica_visualizer",
     "conica_animacion",
+    "parcial3_visualizer",
+    "parcial3_animacion",
 ]
 resolver = "2"
 ```
@@ -162,6 +188,8 @@ Sirve para colorear el código y marcarme los errores mientras escribo.
 > 💡 **¿Por qué `--release`?** Compila el programa optimizado. Tarda un poco más en compilar, pero corre muchísimo más rápido. Para GIFs y gráficas con muchos puntos vale la pena.
 >
 > 💡 **¿Por qué entrar a la carpeta con `cd`?** Porque las imágenes se guardan en la carpeta donde estoy parado en la terminal. Así cada ejercicio guarda sus imágenes en su propia carpeta.
+>
+> ⚠️ **Entro a la carpeta del ejercicio, NO a `src`.** Si ejecuto desde `src`, las imágenes quedan en `src/` y los enlaces del README no las encuentran.
 
 ### 🧭 ¿En qué carpeta estoy?
 
@@ -191,8 +219,18 @@ cd ..
 ### Paso 2: Crear el proyecto
 
 ```
-cargo new rotacion_de_ejes
+cargo new rotacion_de_ejes --vcs none
 ```
+
+> ⚠️ **¿Por qué `--vcs none`?** Normalmente `cargo new` crea su propio repositorio de Git escondido (una carpeta oculta `.git`) dentro del proyecto. Como la carpeta del curso **ya es** un repositorio, eso deja "un repositorio dentro de otro" y `git add .` falla con:
+>
+> ```
+> error: 'rotacion_de_ejes/' does not have a commit checked out
+> error: unable to index file 'rotacion_de_ejes/'
+> fatal: adding files failed
+> ```
+>
+> Con `--vcs none` Cargo no crea ese `.git` y el problema no aparece. (Si Cargo detecta que ya estoy dentro de un repositorio, tampoco lo crea, pero así me aseguro).
 
 Cargo crea solo esto:
 
@@ -294,7 +332,7 @@ Sigo la sección de abajo. 👇
 ### ✅ Checklist rápido para cada ejercicio nuevo
 
 - [ ] Estoy en la carpeta principal `Analytical_Geometry_II`
-- [ ] `cargo new nombre_del_ejercicio`
+- [ ] `cargo new nombre_del_ejercicio --vcs none`
 - [ ] El nombre aparece en `members` del `Cargo.toml` principal
 - [ ] Agregué `plotters = "0.3"` en el `Cargo.toml` del ejercicio (si grafico)
 - [ ] Pegué mi código en `src/main.rs` y guardé
@@ -406,6 +444,11 @@ Pesa cientos de MB y se crea sola al compilar. Por eso está en el `.gitignore`.
 | Error con `fontconfig` o `freetype` (Linux) | Faltan librerías del sistema | `sudo apt install pkg-config libfontconfig1-dev` |
 | La primera compilación tarda muchísimo | Es normal: descarga y compila plotters | Espero. Las siguientes veces es rápido |
 | No encuentro mi imagen | Se guarda donde estoy parado en la terminal | Busco en la carpeta donde ejecuté `cargo run` |
+| `does not have a commit checked out` / `unable to index file` al hacer `git add .` | Ese ejercicio tiene su propio `.git` escondido (lo creó `cargo new`) | Lo borro **solo en la carpeta del ejercicio**: `Remove-Item -Recurse -Force nombre_del_ejercicio\.git` y repito `git add .` |
+| `two packages named ... in this workspace` | Copié el `Cargo.toml` de otro ejercicio y quedó con el mismo `name` | Cambio el `name` en el `Cargo.toml` **del ejercicio** |
+| `no targets specified in the manifest` | El `Cargo.toml` principal tiene `[package]` | El principal solo lleva `[workspace]` |
+| `LF will be replaced by CRLF` | Solo un aviso de Windows sobre saltos de línea | Nada, no es un error |
+| Mis imágenes quedaron en `src/` | Ejecuté desde `src` | Entro a la carpeta del ejercicio (no a `src`) y vuelvo a ejecutar |
 | Error en rojo que no entiendo | — | Leo la **primera** línea que dice `error`: casi siempre ahí está la pista, con el archivo y número de línea |
 
 ---
@@ -415,7 +458,7 @@ Pesa cientos de MB y se crea sola al compilar. Por eso está en el `.gitignore`.
 | Quiero… | Comando |
 |---|---|
 | Ver si tengo Rust | `cargo --version` |
-| Crear un ejercicio nuevo | `cargo new nombre_del_ejercicio` |
+| Crear un ejercicio nuevo | `cargo new nombre_del_ejercicio --vcs none` |
 | Entrar a una carpeta | `cd nombre_de_la_carpeta` |
 | Subir una carpeta | `cd ..` |
 | Ejecutar (rápido de compilar) | `cargo run` |
