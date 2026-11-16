@@ -1,0 +1,57 @@
+# ==========================================================
+#  .gitignore — Geometría Analítica II en Rust
+#  Aquí va todo lo que NO se debe subir a GitHub.
+#  Una regla por línea. Las líneas con # son comentarios.
+# ==========================================================
+
+# ----- Rust / Cargo -----
+# Carpeta de compilación: pesa cientos de MB y se crea sola
+# con "cargo build" o "cargo run".
+/target/
+**/target/
+
+# Respaldos que crea rustfmt
+**/*.rs.bk
+
+# Archivos de depuración (Windows)
+*.pdb
+
+# OJO: Cargo.lock SÍ se sube (no lo agregues aquí).
+# En proyectos que se ejecutan, guarda las versiones exactas
+# de las librerías para que todo compile igual siempre.
+
+# ----- VSCode -----
+# Configuración personal del editor
+.vscode/
+# Si algún día quieres compartir ajustes del proyecto,
+# borra la línea de arriba y usa estas en su lugar:
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/extensions.json
+
+# ----- Windows -----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----- macOS -----
+.DS_Store
+._*
+
+# ----- Linux -----
+*~
+.directory
+
+# ----- Archivos temporales y respaldos -----
+*.tmp
+*.temp
+*.swp
+*.bak
+*.log
+
+# ----- Imágenes de prueba -----
+# Las imágenes finales (PNG y GIF) SÍ se suben para la galería
+# del README. Si haces pruebas que no quieres subir, nómbralas
+# empezando con "prueba_" y se ignorarán solas.
+prueba_*

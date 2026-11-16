@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "conica_visualizer",
+    "conica_animacion",
+    "parcial3_visualizer",
+    "parcial3_animacion",
+]
+resolver = "2"
