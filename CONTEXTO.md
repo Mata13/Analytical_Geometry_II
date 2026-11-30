@@ -3,7 +3,7 @@
 > **¿Para qué es este archivo?** Para empezar una conversación nueva con Claude (o cualquier asistente) sin perder el avance.
 > Adjunto este archivo al primer mensaje y pego el prompt de abajo. Así el asistente sabe qué hay, cómo está hecho y cómo quiero que me ayude.
 >
-> **Última actualización:** 28 de noviembre de 2026 (se agregó `tarea6_animacion`)
+> **Última actualización:** 29 de noviembre de 2026 (se agregó `tarea7_animacion`)
 
 ---
 
@@ -58,10 +58,14 @@ Analytical_Geometry_II/
 │   ├── README.md           ← solución matemática completa de los 5 problemas + galería
 │   ├── src/main.rs         ← ~1100 líneas, el motor de animación
 │   └── salida/             ← problemaN.gif y problemaN_inciso.png
-└── tarea6_animacion/       ← Ej. 5: ⭐ rotación + traslación de ejes de las 6 cónicas de la Tarea 6
-    ├── README.md           ← método general + solución de las 6 ecuaciones + galería
-    ├── src/                ← dividido en módulos (ver abajo), 11 pruebas con `cargo test`
-    └── salida/             ← ecuacionN.gif y ecuacionN_F.png (F = fase 1..4)
+├── tarea6_animacion/       ← Ej. 5: ⭐ rotación + traslación de ejes de las 6 cónicas de la Tarea 6
+│   ├── README.md           ← método general + solución de las 6 ecuaciones + galería
+│   ├── src/                ← dividido en módulos (ver abajo), 11 pruebas con `cargo test`
+│   └── salida/             ← ecuacionN.gif y ecuacionN_F.png (F = fase 1..4)
+└── tarea7_animacion/       ← Ej. 6: ⭐ superficies de revolución de la Tarea 7 (la superficie "nace")
+    ├── README.md           ← por qué y² → y² + z², solución de los 4 problemas + galería
+    ├── src/                ← módulos (ver abajo), 7 pruebas con `cargo test`
+    └── salida/             ← problemaN.gif y problemaN_F.png (N = 1a, 1b, 2a, 2b, 3, 4; F = 1..3)
 ```
 
 **`Cargo.toml` principal actual:**
@@ -74,6 +78,7 @@ members = [
     "parcial3_visualizer",
     "parcial3_animacion",
     "tarea6_animacion",
+    "tarea7_animacion",
 ]
 resolver = "2"
 ```
@@ -183,6 +188,26 @@ A diferencia del Parcial 3, el código está **dividido en archivos, uno por tar
 
 ---
 
+## 🌪️ El motor de superficies de revolución: `tarea7_animacion/src/`
+
+Para curvas que **giran** alrededor de X o Y. A diferencia del Parcial 3 (marching squares sobre `F = 0`), aquí todo es analítico a partir del **perfil** $(h, r)$: $h$ = coordenada sobre el eje, $r \ge 0$ = distancia al eje.
+
+| Archivo | Para qué |
+|---|---|
+| `revolucion.rs` | `Eje::{X, Y}` con `girar((h, r), α)` (X: $(h, r\cos α, r\sin α)$; Y: $(r\cos α, h, r\sin α)$), `a_plano`, `perpendiculares`, `sustitucion`; `barrido(b0, b1, α)` (perfil cubre $[0, α]$ y su reflejo $[π, π+α]$: con media vuelta queda completa); `normal` |
+| `superficies.rs` | ⭐ Cada `Superficie { id, nombre, curva, eje, ecuacion, f, g, perfil, caja, cortes, muestra, info }`. **Prueba clave:** girar el perfil (sin usar la ecuación) da puntos que cumplen `f` (la ecuación deducida). La caja debe ser **cúbica** (si no, plotters deforma los círculos). |
+| `escena.rs` | `caras(α)` (cuadriláteros barridos, la columna que crece se recorta en α), `malla(α)`, `curva(α)`, `arco(c, r, a0, a1)`; luz Lambert $\lvert \vec n \cdot \vec L \rvert$ |
+| `guion.rs` | Fases `Curva → Giro → Cortes`, `alfa()`, `c()`, `yaw()` (la cámara gira 1.25π) |
+| `dibujo/espacio.rs` | 3D con **z hacia arriba** (`a3(p) = (x, z, y)`): piso xy, superficie sombreada **ordenada por profundidad** |
+| `dibujo/plano.rs` | 2D que cambia por fase: plano xy → plano perpendicular por P → cortes |
+
+**Trucos aprendidos:**
+- Profundidad en 3D: `ch.as_coord_spec().projected_depth(&x, &y, &z)`; en plotters **mayor = más lejos** → ordenar de mayor a menor (algoritmo del pintor).
+- Las flechas largas `⟹` y `⟶` **no existen en Arial**: usar `→`.
+- El neón translúcido va en 3D (deja ver la superficie); el opaco (`sobre_panel`) en 2D.
+
+---
+
 ## 🎨 Sistema visual (para que todo se vea igual de brutal)
 
 **Tema oscuro:**
@@ -219,6 +244,19 @@ fn gradiente(t: f64) -> HSLColor {               // plasma: violeta → magenta 
 **Texto:** la fuente es la `sans-serif` de Windows (Arial). Funcionan `²`, `√`, `±`, `−`, `→`, `≈`. **Evitar `⁴` y otros superíndices raros** (escribir `(y²)²`). Notas cortas (≤ ~65 caracteres) para que quepan.
 
 ---
+
+## 🧮 Matemática ya resuelta (Tarea 7)
+
+Regla: girar sobre X ⟹ `y² → y² + z²`; girar sobre Y ⟹ `x² → x² + z²`.
+
+| # | Curva → eje | Superficie | Cortes ⟂ al eje |
+|---|---|---|---|
+| 1a | `x²/9 + y²/4 = 1` → X | `x²/9 + (y² + z²)/4 = 1`, elipsoide prolato | círculos, radio máx. 2, puntos en x = ±3 |
+| 1b | `x²/9 + y²/4 = 1` → Y | `(x² + z²)/9 + y²/4 = 1`, elipsoide oblato | círculos, radio máx. 3, puntos en y = ±2 |
+| 2a | `x²/4 − y²/4 = 1` → X | `x² − y² − z² = 4`, hiperboloide de dos hojas | vacío en −2 < x < 2, puntos en x = ±2 |
+| 2b | `x²/4 − y²/4 = 1` → Y | `x² + z² − y² = 4`, hiperboloide de una hoja | nunca vacío, cintura radio 2 en y = 0 |
+| 3 | `y = x²` → Y | `y = x² + z²`, paraboloide circular | radio √c, vacío si c < 0 |
+| 4 | `x = y²` → X | `x = y² + z²`, paraboloide circular | radio √c, vacío si c < 0 |
 
 ## 🧮 Matemática ya resuelta (Tarea 6)
 
@@ -279,6 +317,7 @@ fn gradiente(t: f64) -> HSLColor {               // plasma: violeta → magenta 
 | Imágenes en `src/salida` | Ejecuté desde `src` | Ejecutar desde la carpeta del ejercicio |
 | `gitignore` sin punto al descargar | Windows quitó el punto | Renombrar a `.gitignore` en VSCode |
 | `LF will be replaced by CRLF` | Aviso normal de Windows | Ignorar |
+| `adding embedded git repository: tarea6_animacion` | Apareció un `.git` escondido dentro del ejercicio (probablemente el botón **Initialize Repository** de VSCode), con un commit propio | `git rm --cached tarea6_animacion`, `Remove-Item -Recurse -Force tarea6_animacion\.git`, `git add .` |
 
 ---
 
@@ -298,7 +337,8 @@ fn gradiente(t: f64) -> HSLColor {               // plasma: violeta → magenta 
 - [ ] Agregar `.qodo/` al `.gitignore` (es la carpeta de la extensión Qodo; hoy no se sube solo porque está vacía).
 - [ ] `parcial3_visualizer`: su `Cargo.toml` dice `name = "elipsoide_fase"`; renombrar a `parcial3_visualizer` para que coincida con la carpeta, y mover sus PNG de `src/` a la carpeta del ejercicio.
 - [ ] `conica_animacion` y `conica_visualizer` todavía tienen `Cargo.lock` y `target/` internos que sobran (el workspace usa los de la carpeta principal); se pueden borrar.
-- [ ] Tarea 6: ejecutar `cargo run --release` en `tarea6_animacion`, revisar los GIF y subirlos.
+- [x] Tarea 6: GIF generados y subidos (commit `Agrego tarea6_animacion...`).
+- [ ] Tarea 7: ejecutar `cargo run --release` en `tarea7_animacion`, revisar los GIF y subirlos.
 - [ ] Ideas de animaciones futuras con el mismo estilo:
   - ~~Rotación de ejes: ver cómo desaparece el término `Bxy` al girar.~~ ✅ `tarea6_animacion`
   - Familias de cónicas confocales.

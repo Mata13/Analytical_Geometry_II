@@ -33,12 +33,23 @@ Este README es dos cosas a la vez:
 | 3 | `parcial3_visualizer` | Elipsoide de revolución (Parcial 3, problema 3) | Diagramas de fase del elipsoide con cortes `y = c` y `z = c` | `elipsoide_fase_y.png`, `elipsoide_fase_z.png` |
 | 4 | [`parcial3_animacion`](parcial3_animacion/README.md) | Superficies de revolución y curvas de nivel (Parcial 3 completo) | Anima los 5 problemas: superficie 3D girando, plano de corte que la recorre y diagrama de fase que se va formando | `salida/problemaN.gif` y un PNG por inciso |
 | 5 | [`tarea6_animacion`](tarea6_animacion/README.md) | Rotación y traslación de ejes (Tarea 6) | Anima las 6 ecuaciones: los ejes giran hasta borrar el término `Bxy`, se trasladan al centro, aparecen focos/vértices/asíntotas/directriz y un punto `P` comprueba la definición | `salida/ecuacionN.gif` y un PNG por fase |
+| 6 | [`tarea7_animacion`](tarea7_animacion/README.md) | Superficies de revolución (Tarea 7) | Anima las 6 superficies: la curva gira y la superficie va naciendo, un punto `P` dibuja su círculo (por eso `y² → y² + z²`) y un plano recorre los cortes | `salida/problemaN.gif` y un PNG por fase |
 
 > ✏️ **Cada vez que termine un ejercicio nuevo, agrego una fila a esta tabla.**
 
 ---
 
 ## 🖼️ Galería
+
+### 🌪️ Tarea 7: superficies de revolución
+
+![Tarea 7 · Hiperboloide de una hoja naciendo](tarea7_animacion/salida/problema2b.gif)
+
+| Elipsoide prolato | Hiperboloide de dos hojas | Paraboloide |
+|---|---|---|
+| ![1a](tarea7_animacion/salida/problema1a_3.png) | ![2a](tarea7_animacion/salida/problema2a_3.png) | ![3](tarea7_animacion/salida/problema3_2.png) |
+
+> 👉 La solución de los 4 problemas está en el [README de la Tarea 7](tarea7_animacion/README.md).
 
 ### 🔄 Tarea 6: girar los ejes para borrar el término xy
 
@@ -103,11 +114,14 @@ Analytical_Geometry_II/
 │   │   └── main.rs
 │   └── salida/           ← Imágenes y GIFs que genera el programa
 │
-└── tarea6_animacion/     ← Ejercicio 5 (el código dividido en varios archivos)
-    ├── Cargo.toml
-    ├── README.md
-    ├── src/              ← main.rs, conica.rs, dibujo/...
-    └── salida/
+├── tarea6_animacion/     ← Ejercicio 5 (el código dividido en varios archivos)
+│   ├── Cargo.toml
+│   ├── README.md
+│   ├── src/              ← main.rs, conica.rs, dibujo/...
+│   └── salida/
+│
+└── tarea7_animacion/     ← Ejercicio 6 (igual: varios archivos)
+    └── ...
 ```
 
 **¿Para qué sirve el workspace?**
@@ -128,6 +142,7 @@ members = [
     "parcial3_visualizer",
     "parcial3_animacion",
     "tarea6_animacion",
+    "tarea7_animacion",
 ]
 resolver = "2"
 ```
@@ -463,6 +478,7 @@ Pesa cientos de MB y se crea sola al compilar. Por eso está en el `.gitignore`.
 | La primera compilación tarda muchísimo | Es normal: descarga y compila plotters | Espero. Las siguientes veces es rápido |
 | No encuentro mi imagen | Se guarda donde estoy parado en la terminal | Busco en la carpeta donde ejecuté `cargo run` |
 | `does not have a commit checked out` / `unable to index file` al hacer `git add .` | Ese ejercicio tiene su propio `.git` escondido (lo creó `cargo new`) | Lo borro **solo en la carpeta del ejercicio**: `Remove-Item -Recurse -Force nombre_del_ejercicio\.git` y repito `git add .` |
+| `adding embedded git repository: nombre_del_ejercicio` al hacer `git add .` | Dentro del ejercicio apareció una carpeta escondida `.git` (por ejemplo, por el botón **Initialize Repository** de VSCode) | `git rm --cached nombre_del_ejercicio`, luego `Remove-Item -Recurse -Force nombre_del_ejercicio\.git` y repito `git add .` |
 | `two packages named ... in this workspace` | Copié el `Cargo.toml` de otro ejercicio y quedó con el mismo `name` | Cambio el `name` en el `Cargo.toml` **del ejercicio** |
 | `no targets specified in the manifest` | El `Cargo.toml` principal tiene `[package]` | El principal solo lleva `[workspace]` |
 | `LF will be replaced by CRLF` | Solo un aviso de Windows sobre saltos de línea | Nada, no es un error |
