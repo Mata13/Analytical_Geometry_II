@@ -4,5 +4,6 @@ members = [
     "conica_animacion",
     "parcial3_visualizer",
     "parcial3_animacion",
+    "tarea6_animacion",
 ]
 resolver = "2"

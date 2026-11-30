@@ -32,12 +32,23 @@ Este README es dos cosas a la vez:
 | 2 | `conica_animacion` | Excentricidad y definición foco-directriz | Animación que transforma un círculo en elipse, parábola e hipérbola, mostrando que `PF / PD = e` | `conicas.gif` |
 | 3 | `parcial3_visualizer` | Elipsoide de revolución (Parcial 3, problema 3) | Diagramas de fase del elipsoide con cortes `y = c` y `z = c` | `elipsoide_fase_y.png`, `elipsoide_fase_z.png` |
 | 4 | [`parcial3_animacion`](parcial3_animacion/README.md) | Superficies de revolución y curvas de nivel (Parcial 3 completo) | Anima los 5 problemas: superficie 3D girando, plano de corte que la recorre y diagrama de fase que se va formando | `salida/problemaN.gif` y un PNG por inciso |
+| 5 | [`tarea6_animacion`](tarea6_animacion/README.md) | Rotación y traslación de ejes (Tarea 6) | Anima las 6 ecuaciones: los ejes giran hasta borrar el término `Bxy`, se trasladan al centro, aparecen focos/vértices/asíntotas/directriz y un punto `P` comprueba la definición | `salida/ecuacionN.gif` y un PNG por fase |
 
 > ✏️ **Cada vez que termine un ejercicio nuevo, agrego una fila a esta tabla.**
 
 ---
 
 ## 🖼️ Galería
+
+### 🔄 Tarea 6: girar los ejes para borrar el término xy
+
+![Tarea 6 · Elipse girada](tarea6_animacion/salida/ecuacion1.gif)
+
+| Hipérbola · definición | Parábola · foco y directriz |
+|---|---|
+| ![Hipérbola](tarea6_animacion/salida/ecuacion2_4.png) | ![Parábola](tarea6_animacion/salida/ecuacion6_4.png) |
+
+> 👉 La solución de las 6 ecuaciones está en el [README de la Tarea 6](tarea6_animacion/README.md).
 
 ### 🌀 Parcial 3: superficies de revolución y sus diagramas de fase
 
@@ -85,12 +96,18 @@ Analytical_Geometry_II/
 ├── parcial3_visualizer/  ← Ejercicio 3
 │   └── ...
 │
-└── parcial3_animacion/   ← Ejercicio 4
+├── parcial3_animacion/   ← Ejercicio 4
+│   ├── Cargo.toml
+│   ├── README.md         ← Cada ejercicio grande puede tener su propio README
+│   ├── src/
+│   │   └── main.rs
+│   └── salida/           ← Imágenes y GIFs que genera el programa
+│
+└── tarea6_animacion/     ← Ejercicio 5 (el código dividido en varios archivos)
     ├── Cargo.toml
-    ├── README.md         ← Cada ejercicio grande puede tener su propio README
-    ├── src/
-    │   └── main.rs
-    └── salida/           ← Imágenes y GIFs que genera el programa
+    ├── README.md
+    ├── src/              ← main.rs, conica.rs, dibujo/...
+    └── salida/
 ```
 
 **¿Para qué sirve el workspace?**
@@ -110,6 +127,7 @@ members = [
     "conica_animacion",
     "parcial3_visualizer",
     "parcial3_animacion",
+    "tarea6_animacion",
 ]
 resolver = "2"
 ```
