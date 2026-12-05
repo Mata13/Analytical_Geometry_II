@@ -3,7 +3,7 @@
 > **¿Para qué es este archivo?** Para empezar una conversación nueva con Claude (o cualquier asistente) sin perder el avance.
 > Adjunto este archivo al primer mensaje y pego el prompt de abajo. Así el asistente sabe qué hay, cómo está hecho y cómo quiero que me ayude.
 >
-> **Última actualización:** 4 de diciembre de 2026 (Tarea 7 subida; receta para pedir animaciones nuevas; herramienta de vista previa)
+> **Última actualización:** 4 de diciembre de 2026 (Parcial 1 animado: `parcial1_animacion`, motor de álgebra lineal con pizarra)
 
 ---
 
@@ -84,6 +84,10 @@ Analytical_Geometry_II/
 │   ├── README.md           ← por qué y² → y² + z², solución de los 4 problemas + galería
 │   ├── src/                ← módulos (ver abajo), 7 pruebas con `cargo test`
 │   └── salida/             ← problemaN.gif y problemaN_F.png (N = 1a, 1b, 2a, 2b, 3, 4; F = 1..3)
+├── parcial1_animacion/     ← Ej. 7: ⭐ los 6 problemas del Parcial 1 (10 incisos) con pizarra
+│   ├── README.md           ← solución completa de los 6 problemas + galería
+│   ├── src/                ← problemas/ (matemática + textos) y dibujo/ (un dibujo por problema), 42 pruebas
+│   └── salida/             ← problemaID.gif y problemaID_F.png (ID = 1i, 1ii, 2a, 2b, 3, 4a, 4b, 5a, 5b, 6)
 │
 └── herramientas/
     └── vista_previa/       ← NO es ejercicio: con esto el asistente revisa los cuadros con texto real
@@ -100,6 +104,7 @@ members = [
     "parcial3_animacion",
     "tarea6_animacion",
     "tarea7_animacion",
+    "parcial1_animacion",
 ]
 resolver = "2"
 ```
@@ -111,6 +116,8 @@ resolver = "2"
 2. `Actualizo README con el Parcial 3 y la nota de cargo new`
 3. `Agrego tarea6_animacion: rotación y traslación de ejes`
 4. `Agrego tarea7`
+5. `Actualiza el CONTEXTO y agregamos herramienta de vista previa`
+6. *(pendiente de subir)* `Agrego parcial1_animacion: los 6 problemas del Parcial 1`
 
 ---
 
@@ -231,6 +238,32 @@ Para curvas que **giran** alrededor de X o Y. A diferencia del Parcial 3 (marchi
 
 ---
 
+## 📝 El motor de álgebra lineal: `parcial1_animacion/src/`
+
+Para vectores, determinantes, rectas, planos y matrices de R² y R³ (y cónicas sencillas, reusando `conica.rs`). La novedad es la **pizarra**: la cuenta del problema se escribe renglón por renglón, con matrices y determinantes.
+
+| Archivo | Para qué |
+|---|---|
+| `problemas/mod.rs` | `enum Escena` (una variante por tipo de problema) y `escenas()` con los 10 IDs. La macro `en_cada!` reparte `fases()`, `cabecera()`, `pizarra(est)` e `info(est)` |
+| `problemas/*.rs` | Un archivo por problema: datos (`examen()`), matemática, fases, textos y pruebas (a mano + una **independiente**) |
+| `dibujo/*.rs` | Un dibujo por problema, con el mismo nombre (`plano3d.rs` es el del Problema 3) |
+| `dibujo/lienzo.rs` | Plano 2D: `marco` (título) + `nuevo` (aspecto 1:1), y ayudantes que recortan: `recta`, `recta_neon`, `punteado`, `curva`, `flecha_crece`, `punto`, `angulo_recto`, `arco`, `circulo` |
+| `dibujo/espacio.rs` | 3D con z arriba (`a3`), `caras` ordenadas por profundidad, `flecha_crece`, `punto` |
+| `dibujo/mod.rs` | Cuadro: cabecera, **pizarra** (`Renglon` con `.texto/.fuerte/.matriz(x, ...)`), panel con barra; `neon`, `flecha` (punta calculada en pixeles: sirve en 2D y 3D), `brillo`, `etiqueta` |
+| `guion.rs` | Genérico: `fase(nombre, cuadros)`, `plan(&fases)`; en el cuadro, `est.t(f)` (0 antes, suave durante, 1 después) y `est.tramo(f, a, b)` para encadenar cosas dentro de una fase |
+| `formato.rs` | `fraccion(n, d)` reducida, `exacto(v)` (escribe $3\sqrt3/2$, $\sqrt{13}/2$ si $v^2$ es fracción), `con_raiz3(v)` ($2 - 3\sqrt3$), `lineal(&[(c, "x"), ...])`, `menos("x", h)` |
+| `algebra.rs` | `det2`, `det3`, `cruz`, `rotacion(θ)`, `reflexion(u)` (sin calcular α), `hacia(M, s)` = $(1-s)I + sM$, `plano_en_caja` |
+
+**Trucos aprendidos:**
+- `ChartBuilder::on(&area)` presta el área: no se puede regresar una gráfica construida sobre un área local. Por eso `lienzo::marco` regresa el área y `lienzo::nuevo(&cuerpo, ...)` se llama en la función que dibuja.
+- Composición de elementos en pixeles: `EmptyElement::at(p) + Polygon::new(vec![(0, 0), (dx, dy), ...], estilo)` (así se hacen las puntas de flecha).
+- **Cámara en 3D:** si un vector importante apunta casi a lo largo de x, con `yaw ≈ π/2` se ve de punta. Revisar la cámara en los cuadros clave, no solo al final; en el Problema 3 la cámara se mueve **por fases** (`yaw = 1.0 + 0.3·t(0) + 1.4·t(1) + 1.2·t(2)`).
+- La pizarra usa posiciones x **fijas** y columnas de ancho fijo (no mide textos): sale igual en Windows que en la vista previa.
+- Glifos: evitar `⇔`, `n̂` (acento combinado) y subíndices `₀`; usar "si y solo si", `n/|n|`, `P0`. `ª`, `×`, `√`, `π`, `θ`, `φ`, `α` sí funcionan.
+- "Negro" sobre fondo oscuro: núcleo negro con halo claro (`HALO_NEGRO`), el "neón invertido" del Problema 6.
+
+---
+
 ## 🎬 Receta del asistente: de un PDF a una animación brutal
 
 Esto es lo que funcionó en la Tarea 6 y la Tarea 7. Seguirlo en orden.
@@ -244,6 +277,7 @@ Esto es lo que funcionó en la Tarea 6 y la Tarea 7. Seguirlo en orden.
    | Cónicas en 2D: ecuación general, rotación/traslación, focos, directriz, excentricidad | `tarea6_animacion` (o `conica_animacion` para variar e) |
    | Una curva que gira alrededor de un eje | `tarea7_animacion` |
    | Una superficie `F(x, y, z) = 0` cualquiera, estudiada por cortes | `parcial3_animacion` (marching squares) |
+   | Vectores, determinantes, rectas, planos, matrices 2×2 (rotación, reflexión) | `parcial1_animacion` (pizarra + `lienzo`/`espacio`) |
    | Algo nuevo | Ejercicio nuevo que copie el **sistema visual** |
 
 4. **Ejercicio nuevo** con nombre `parcial1_animacion`, `tarea8_animacion`, etc. Un archivo por tarea (`problemas`/`superficies`, la matemática, `guion`, `escena`, `texto`, `formato`, `estilo`, `dibujo/`).
@@ -292,6 +326,23 @@ fn gradiente(t: f64) -> HSLColor {               // plasma: violeta → magenta 
 **Texto:** la fuente es la `sans-serif` de Windows (Arial). Funcionan `²`, `√`, `±`, `−`, `→`, `≈`. **Evitar `⁴` y otros superíndices raros** (escribir `(y²)²`). Notas cortas (≤ ~65 caracteres) para que quepan.
 
 ---
+
+## 🧮 Matemática ya resuelta (Parcial 1)
+
+| # | Problema | Resultado |
+|---|---|---|
+| 1i | Área, lados `(−5, 1)`, `(4, 8)` | `det = −44`, área **44** |
+| 1ii | Volumen, aristas `−2i, j, 3k` ("artistas" en el PDF) | `u · (v × w) = −6`, volumen **6** |
+| 2a | Por `(3, −1)` ortogonal a `(2, 1)` | `(x, y) = (3, −1) + t(−1, 2)`; `x = 3 − t, y = −1 + 2t`; **`2x + y − 5 = 0`** |
+| 2b | Por `(4, 5)` paralela a `(−3, 4)` | `(x, y) = (4, 5) + t(−3, 4)`; `x = 4 − 3t, y = 5 + 4t`; **`4x + 3y − 31 = 0`** |
+| 3 | Plano por `A(−1, 2, 4)`, `B(0, 1, −5)`, `C(0, −2, 3)` | `n = AB × AC = (−35, −8, −3)`; **`35x + 8y + 3z + 7 = 0`**; Hesse: dividir entre `−√1298`, `p = 7/√1298 ≈ 0.194` |
+| 4a | `R(5, 3) = (−3, 5)` | `θ = 90°`, **`R = [[0, −1], [1, 0]]`** |
+| 4b | `V(−4, 5) = (5, 4)` | espejo `u = v + w = (1, 9)`: **`y = 9x`**; **`V = (1/41)[[−40, 9], [9, 40]]`** |
+| 5a | `4x² + 2y² − 16x + 8y − 11 = 0` | centro `(2, −2)`, **`X²/(35/4) + Y²/(35/2) = 1`** (elipse vertical) |
+| 5b | `3x² − 5y² − 12x + 10y − 1 = 0` | centro `(2, 1)`, **`X²/(8/3) − Y²/(8/5) = 1`** (hipérbola horizontal) |
+| 6 | Rotar `π/3` la curva `x²/9 − y²/4 = 1` | **`23x² − 26√3 xy − 3y² + 144 = 0`**; vértices `±(3/2, 3√3/2)`, focos `±(√13/2, √39/2)`, asíntotas `(2 − 3√3)x + (3 + 2√3)y = 0` y `(2 + 3√3)x + (2√3 − 3)y = 0` |
+
+> **Interpretaciones elegidas** (el PDF no lo dice): en el 6 gira la **curva** 60° en contra del reloj (si giraran los ejes, el término sería `+26√3 x'y'`); en el 3 "ecuación normal" se dio en sus dos sentidos (punto-normal y forma de Hesse).
 
 ## 🧮 Matemática ya resuelta (Tarea 7)
 
@@ -373,6 +424,7 @@ Regla: girar sobre X ⟹ `y² → y² + z²`; girar sobre Y ⟹ `x² → x² + z
 
 - **Compilar y probar antes de entregar.** Si el entorno del asistente no tiene internet para descargar crates, se puede pedir acceso a `C:\Users\matma\.cargo\registry`, empaquetar `cache` e `index` en un `.tar` dentro de `target/` (lo ignora Git y lo borra `cargo clean`), copiarlo a `~/.cargo/registry` y compilar con `cargo build --offline`.
 - **En Linux, plotters con `ttf` necesita fontconfig/freetype** (que no están en el caché de Windows), así que el programa real truena al escribir texto. Para probar: una **copia** del ejercicio con `default-features = false` y `features = ["bitmap_backend", "bitmap_gif", "bitmap_encoder", "all_elements", "all_series"]`; con ella corren `cargo test` y `cargo clippy`. **Nunca** dejar ese cambio en el código del usuario: su `Cargo.toml` queda con `plotters = "0.3"`.
+- **Vista previa del Parcial 1:** el mismo `main_ejemplo.rs` con los `#[path]` de `parcial1_animacion` (algebra, conica, dibujo/mod, estilo, formato, guion, notables, problemas/mod, recorte, texto) y la escena con `problemas::escenas().iter().find(|(i, _)| i == id)` y `guion::plan(&esc.fases())`.
 - **Vista previa con texto real:** usar `herramientas/vista_previa/` (backend `Registro` + `superponer_texto.py` con Liberation Sans, que mide igual que Arial + ffmpeg). Su README tiene la receta completa. Ya se verificó que da el mismo resultado que el arnés original de la Tarea 7.
 - **Leer la carpeta del usuario sin romper Git:** `git --no-optional-locks status` / `log` (sin eso Git intenta crear `index.lock`, y en la carpeta conectada no se pueden borrar archivos). Para escribir, `device_commit_files` con `expectedMtimeMs` del archivo recién leído.
 - El motor es **genérico sobre el backend** (`dibujar_cuadro<DB: DrawingBackend>` con `DB::ErrorType: 'static`), así se reutiliza para GIF y PNG.
@@ -388,7 +440,8 @@ Regla: girar sobre X ⟹ `y² → y² + z²`; girar sobre Y ⟹ `x² → x² + z
 - [ ] `conica_animacion` y `conica_visualizer` todavía tienen `Cargo.lock` y `target/` internos que sobran (el workspace usa los de la carpeta principal); se pueden borrar.
 - [x] Tarea 6: GIF generados y subidos (commit `Agrego tarea6_animacion...`).
 - [x] Tarea 7: GIF generados y subidos (commit `Agrego tarea7`).
-- [ ] **Siguiente:** animación del **Examen Parcial 01** (ver "Cómo pedir una animación nueva").
+- [x] Parcial 1: `parcial1_animacion` escrito y probado (falta correrlo en Windows y subirlo).
+- [ ] Confirmar con el profesor el Problema 6 del Parcial 1: ¿gira la curva (lo animado) o los ejes?
 - [ ] Ideas de animaciones futuras con el mismo estilo:
   - ~~Rotación de ejes: ver cómo desaparece el término `Bxy` al girar.~~ ✅ `tarea6_animacion`
   - Familias de cónicas confocales.

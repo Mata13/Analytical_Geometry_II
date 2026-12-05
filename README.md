@@ -34,12 +34,23 @@ Este README es dos cosas a la vez:
 | 4 | [`parcial3_animacion`](parcial3_animacion/README.md) | Superficies de revolución y curvas de nivel (Parcial 3 completo) | Anima los 5 problemas: superficie 3D girando, plano de corte que la recorre y diagrama de fase que se va formando | `salida/problemaN.gif` y un PNG por inciso |
 | 5 | [`tarea6_animacion`](tarea6_animacion/README.md) | Rotación y traslación de ejes (Tarea 6) | Anima las 6 ecuaciones: los ejes giran hasta borrar el término `Bxy`, se trasladan al centro, aparecen focos/vértices/asíntotas/directriz y un punto `P` comprueba la definición | `salida/ecuacionN.gif` y un PNG por fase |
 | 6 | [`tarea7_animacion`](tarea7_animacion/README.md) | Superficies de revolución (Tarea 7) | Anima las 6 superficies: la curva gira y la superficie va naciendo, un punto `P` dibuja su círculo (por eso `y² → y² + z²`) y un plano recorre los cortes | `salida/problemaN.gif` y un PNG por fase |
+| 7 | [`parcial1_animacion`](parcial1_animacion/README.md) | Vectores, rectas, planos, matrices y cónicas (Parcial 1 completo) | Anima los 6 problemas (10 incisos): el determinante como factor de área y volumen, la recta recorrida por `P0 + t·d`, el plano con su normal `AB × AC`, el plano girando y reflejándose, la traslación de ejes y la hipérbola girando π/3; la cuenta se escribe en una pizarra | `salida/problemaID.gif` y un PNG por fase |
 
 > ✏️ **Cada vez que termine un ejercicio nuevo, agrego una fila a esta tabla.**
 
 ---
 
 ## 🖼️ Galería
+
+### 📝 Parcial 1: vectores, rectas, planos, matrices y cónicas
+
+![Parcial 1 · La hipérbola gira π/3](parcial1_animacion/salida/problema6.gif)
+
+| 1 i) · El determinante deforma el cuadrado | 3 · Plano por tres puntos | 4 b) · Reflexión |
+|---|---|---|
+| ![1i](parcial1_animacion/salida/problema1i_2.png) | ![3](parcial1_animacion/salida/problema3_3.png) | ![4b](parcial1_animacion/salida/problema4b_3.png) |
+
+> 👉 La solución de los 6 problemas está en el [README del Parcial 1](parcial1_animacion/README.md).
 
 ### 🌪️ Tarea 7: superficies de revolución
 
@@ -123,6 +134,9 @@ Analytical_Geometry_II/
 ├── tarea7_animacion/     ← Ejercicio 6 (igual: varios archivos)
 │   └── ...
 │
+├── parcial1_animacion/   ← Ejercicio 7 (igual: varios archivos)
+│   └── ...
+│
 └── herramientas/
     └── vista_previa/     ← No es ejercicio: herramienta para revisar cuadros (ver su README)
 ```
@@ -146,6 +160,7 @@ members = [
     "parcial3_animacion",
     "tarea6_animacion",
     "tarea7_animacion",
+    "parcial1_animacion",
 ]
 resolver = "2"
 ```

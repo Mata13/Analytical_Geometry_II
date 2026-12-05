@@ -6,5 +6,6 @@ members = [
     "parcial3_animacion",
     "tarea6_animacion",
     "tarea7_animacion",
+    "parcial1_animacion",
 ]
 resolver = "2"
