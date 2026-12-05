@@ -120,8 +120,11 @@ Analytical_Geometry_II/
 │   ├── src/              ← main.rs, conica.rs, dibujo/...
 │   └── salida/
 │
-└── tarea7_animacion/     ← Ejercicio 6 (igual: varios archivos)
-    └── ...
+├── tarea7_animacion/     ← Ejercicio 6 (igual: varios archivos)
+│   └── ...
+│
+└── herramientas/
+    └── vista_previa/     ← No es ejercicio: herramienta para revisar cuadros (ver su README)
 ```
 
 **¿Para qué sirve el workspace?**

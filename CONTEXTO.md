@@ -3,25 +3,42 @@
 > **¿Para qué es este archivo?** Para empezar una conversación nueva con Claude (o cualquier asistente) sin perder el avance.
 > Adjunto este archivo al primer mensaje y pego el prompt de abajo. Así el asistente sabe qué hay, cómo está hecho y cómo quiero que me ayude.
 >
-> **Última actualización:** 29 de noviembre de 2026 (se agregó `tarea7_animacion`)
+> **Última actualización:** 4 de diciembre de 2026 (Tarea 7 subida; receta para pedir animaciones nuevas; herramienta de vista previa)
 
 ---
 
-## 🚀 Prompt para iniciar una sesión nueva
+## 🚀 Cómo pedir una animación nueva (examen, tarea o parcial)
 
-Copio y pego esto en el primer mensaje, adjuntando este `CONTEXTO.md` (y el `main.rs` o el problema nuevo si aplica):
+**Qué adjunto:**
+1. ✅ El **PDF del examen o tarea**: es lo único indispensable.
+2. ✅ Este `CONTEXTO.md`. El asistente también lo puede leer directo de mi carpeta, pero adjuntarlo no estorba.
+3. ❌ **No** hace falta pegar código. Las dos veces que pegué una "base" en `.txt`, llegó **cortada a la mitad** y no sirvió. El asistente lee el código de mi carpeta.
+
+**Qué escribo** (copio, pego y relleno los `[...]`):
 
 ```text
 Hola. Te adjunto CONTEXTO.md con todo el avance de mi repositorio de Geometría
-Analítica II en Rust. Léelo completo antes de responder y sigue sus reglas de
-estilo, de código y de explicación.
+Analítica II en Rust y el PDF de [mi examen parcial 01 / la tarea N].
+Léelo completo antes de responder y sigue sus reglas de estilo, de código y de
+explicación.
 
-Hoy quiero: [describir aquí, por ejemplo: "una animación brutal y hermosa del
-nuevo problema que adjunto, siguiendo el mismo estilo de parcial3_animacion"].
+Hoy quiero: una animación brutal y hermosa de [todos los problemas / el
+problema N] del PDF, con el mismo nivel que tarea6_animacion y tarea7_animacion.
+
+[Opcional: lo que más quiero que se vea, p. ej. "que se vea cómo se mueve el
+foco cuando cambia la excentricidad" o "que se note por qué es una hipérbola".]
+[Opcional: si ya resolví el examen a mano y quiero que lo compare con mis
+respuestas, lo digo aquí y adjunto la foto.]
 
 Mi carpeta del curso está en:
 C:\Users\matma\Documents\Developer\Courses\Analytical_Geometry_II
 ```
+
+**Qué va a pasar** (para saber qué esperar):
+1. Me pide acceso a la carpeta del curso: acepto.
+2. Resuelve los problemas a mano y me manda una **vista previa** (GIF) en el chat.
+3. Escribe el ejercicio nuevo directo en mi carpeta (`parcial1_animacion`, `tarea8_animacion`...), con su README, y actualiza el README principal y este CONTEXTO.
+4. Yo lo corro en VSCode (`cd nombre_del_ejercicio` y `cargo run --release`), reviso los GIF y lo subo (`git add .`, `git commit -m "..."`, `git push`).
 
 ---
 
@@ -30,10 +47,11 @@ C:\Users\matma\Documents\Developer\Courses\Analytical_Geometry_II
 - **Idioma:** español (México).
 - **Nivel de explicación:** paso a paso, "como si fuera un bebé". Cada paso numerado, diciendo **dónde** dar clic y **qué** escribir.
 - **Sistema:** Windows, VSCode, terminal **PowerShell** (`pwsh`). Los comandos deben ser de PowerShell (por ejemplo `Remove-Item -Recurse -Force`, no `rm -rf`).
-- **Repositorio en GitHub:** `https://github.com/Mata13/Analytical_Geometry_II` (rama `main`).
+- **Repositorio en GitHub:** `https://github.com/Mata13/Analytical_Geometry_II` (rama **`master`**).
 - **Me gusta:** visualizaciones "brutales y hermosas", tema oscuro, efectos neón, gradientes, que se vea la matemática y no solo el dibujo.
 - **Quiero aprender:** que me expliquen **por qué** pasa un error, no solo cómo arreglarlo.
 - **Cuando entrego código:** que esté **compilado y probado** antes de dármelo, y documentado con `///` y `//` explicando la matemática.
+- **Al terminar:** que me diga cómo correrlo en VSCode y cómo subirlo, paso a paso. Me gusta ver una **vista previa** en el chat antes de correrlo yo.
 
 ---
 
@@ -62,10 +80,13 @@ Analytical_Geometry_II/
 │   ├── README.md           ← método general + solución de las 6 ecuaciones + galería
 │   ├── src/                ← dividido en módulos (ver abajo), 11 pruebas con `cargo test`
 │   └── salida/             ← ecuacionN.gif y ecuacionN_F.png (F = fase 1..4)
-└── tarea7_animacion/       ← Ej. 6: ⭐ superficies de revolución de la Tarea 7 (la superficie "nace")
-    ├── README.md           ← por qué y² → y² + z², solución de los 4 problemas + galería
-    ├── src/                ← módulos (ver abajo), 7 pruebas con `cargo test`
-    └── salida/             ← problemaN.gif y problemaN_F.png (N = 1a, 1b, 2a, 2b, 3, 4; F = 1..3)
+├── tarea7_animacion/       ← Ej. 6: ⭐ superficies de revolución de la Tarea 7 (la superficie "nace")
+│   ├── README.md           ← por qué y² → y² + z², solución de los 4 problemas + galería
+│   ├── src/                ← módulos (ver abajo), 7 pruebas con `cargo test`
+│   └── salida/             ← problemaN.gif y problemaN_F.png (N = 1a, 1b, 2a, 2b, 3, 4; F = 1..3)
+│
+└── herramientas/
+    └── vista_previa/       ← NO es ejercicio: con esto el asistente revisa los cuadros con texto real
 ```
 
 **`Cargo.toml` principal actual:**
@@ -85,9 +106,11 @@ resolver = "2"
 
 **Dependencia de todos los ejercicios:** `plotters = "0.3"` (versión 0.3.7 en el `Cargo.lock`).
 
-**Commits en `main`:**
+**Commits en `master`** (todo subido a GitHub):
 1. `Primer commit: ejercicios de Geometría Analítica II en Rust`
 2. `Actualizo README con el Parcial 3 y la nota de cargo new`
+3. `Agrego tarea6_animacion: rotación y traslación de ejes`
+4. `Agrego tarea7`
 
 ---
 
@@ -208,6 +231,31 @@ Para curvas que **giran** alrededor de X o Y. A diferencia del Parcial 3 (marchi
 
 ---
 
+## 🎬 Receta del asistente: de un PDF a una animación brutal
+
+Esto es lo que funcionó en la Tarea 6 y la Tarea 7. Seguirlo en orden.
+
+1. **Leer** el PDF completo y este CONTEXTO. Revisar el estado real de la carpeta (los archivos y `git log`): pudo cambiar desde la última vez.
+2. **Resolver a mano** cada problema (ecuación, tipo, puntos notables, casos especiales) y comprobarlo con un script rápido **antes** de escribir Rust.
+3. **Elegir el motor:**
+
+   | El problema es... | Motor a copiar o extender |
+   |---|---|
+   | Cónicas en 2D: ecuación general, rotación/traslación, focos, directriz, excentricidad | `tarea6_animacion` (o `conica_animacion` para variar e) |
+   | Una curva que gira alrededor de un eje | `tarea7_animacion` |
+   | Una superficie `F(x, y, z) = 0` cualquiera, estudiada por cortes | `parcial3_animacion` (marching squares) |
+   | Algo nuevo | Ejercicio nuevo que copie el **sistema visual** |
+
+4. **Ejercicio nuevo** con nombre `parcial1_animacion`, `tarea8_animacion`, etc. Un archivo por tarea (`problemas`/`superficies`, la matemática, `guion`, `escena`, `texto`, `formato`, `estilo`, `dibujo/`).
+5. **La animación debe enseñar el porqué**, no solo dibujar el resultado. Se cuenta en fases (Tarea 6: girar → trasladar → puntos notables → la definición se cumple; Tarea 7: la curva → la superficie nace → cortes). Los números en pantalla se calculan en vivo, nunca se escriben a mano.
+6. **Pruebas contra la matemática real:** valores resueltos a mano y, sobre todo, una prueba **independiente** (Tarea 7: girar la curva *sin* usar la ecuación deducida y comprobar que los puntos la cumplen). Si algo no cuadra, el programa debe **tronar con un mensaje**, no dibujar algo falso.
+7. **Compilar y revisar:** `cargo test`, `cargo clippy --all-targets` y `cargo fmt --check` sin nada; vista previa con texto real (`herramientas/vista_previa`); revisar los cuadros finales de cada fase **mirándolos** y corregir textos encimados, cortados o glifos que no existen. Mandar un GIF de vista previa en el chat.
+8. **Documentar:** README del ejercicio (qué hace, cómo correrlo, la deducción, una tabla por problema, galería), una fila en el README principal (y la galería si lo merece), `members` en el `Cargo.toml` principal, y este CONTEXTO.
+9. **Escribir en la carpeta** cuidando no pisar cambios míos (comparar la fecha de modificación) y **verificar** que lo escrito es idéntico (md5).
+10. **Cerrar** explicándome cómo correrlo en VSCode y cómo subirlo, paso a paso.
+
+---
+
 ## 🎨 Sistema visual (para que todo se vea igual de brutal)
 
 **Tema oscuro:**
@@ -324,10 +372,11 @@ Regla: girar sobre X ⟹ `y² → y² + z²`; girar sobre Y ⟹ `x² → x² + z
 ## 🛠️ Notas técnicas para el asistente
 
 - **Compilar y probar antes de entregar.** Si el entorno del asistente no tiene internet para descargar crates, se puede pedir acceso a `C:\Users\matma\.cargo\registry`, empaquetar `cache` e `index` en un `.tar` dentro de `target/` (lo ignora Git y lo borra `cargo clean`), copiarlo a `~/.cargo/registry` y compilar con `cargo build --offline`.
-- **En Linux, plotters con `ttf` necesita fontconfig/freetype** (que no están en el caché de Windows). Para probar sin fuentes: compilar con `default-features = false` y `features = ["bitmap_backend", "bitmap_gif", "bitmap_encoder", "all_elements", "all_series"]`, y envolver el backend en un `SinTexto` que cambie `draw_text` por cajitas. **Nunca** dejar ese truco en el código del usuario: su `Cargo.toml` queda con `plotters = "0.3"`.
-- **Vista previa con texto real en Linux:** un backend envoltorio que en `draw_text` **registra** (texto, posición, tamaño, color, negritas, ancla) en JSON, y luego Python/PIL pinta los textos con **Liberation Sans** (mismas métricas que Arial). Así se revisa el diseño tal como sale en Windows. Se arma el GIF de prueba con ffmpeg. Todo fuera del código del usuario.
+- **En Linux, plotters con `ttf` necesita fontconfig/freetype** (que no están en el caché de Windows), así que el programa real truena al escribir texto. Para probar: una **copia** del ejercicio con `default-features = false` y `features = ["bitmap_backend", "bitmap_gif", "bitmap_encoder", "all_elements", "all_series"]`; con ella corren `cargo test` y `cargo clippy`. **Nunca** dejar ese cambio en el código del usuario: su `Cargo.toml` queda con `plotters = "0.3"`.
+- **Vista previa con texto real:** usar `herramientas/vista_previa/` (backend `Registro` + `superponer_texto.py` con Liberation Sans, que mide igual que Arial + ffmpeg). Su README tiene la receta completa. Ya se verificó que da el mismo resultado que el arnés original de la Tarea 7.
+- **Leer la carpeta del usuario sin romper Git:** `git --no-optional-locks status` / `log` (sin eso Git intenta crear `index.lock`, y en la carpeta conectada no se pueden borrar archivos). Para escribir, `device_commit_files` con `expectedMtimeMs` del archivo recién leído.
 - El motor es **genérico sobre el backend** (`dibujar_cuadro<DB: DrawingBackend>` con `DB::ErrorType: 'static`), así se reutiliza para GIF y PNG.
-- Hay un archivo temporal `target/tmp_registry.tar` (28 MB) de la prueba anterior; se borra con `cargo clean`.
+- `target/tmp_registry.tar` (28 MB) es el `~/.cargo/registry` empacado: el asistente lo usa para compilar sin internet. Git lo ignora. **Mejor no borrarlo** (si `cargo clean` lo borra, se vuelve a crear pidiendo acceso a `C:\Users\matma\.cargo\registry`).
 
 ---
 
@@ -338,7 +387,8 @@ Regla: girar sobre X ⟹ `y² → y² + z²`; girar sobre Y ⟹ `x² → x² + z
 - [ ] `parcial3_visualizer`: su `Cargo.toml` dice `name = "elipsoide_fase"`; renombrar a `parcial3_visualizer` para que coincida con la carpeta, y mover sus PNG de `src/` a la carpeta del ejercicio.
 - [ ] `conica_animacion` y `conica_visualizer` todavía tienen `Cargo.lock` y `target/` internos que sobran (el workspace usa los de la carpeta principal); se pueden borrar.
 - [x] Tarea 6: GIF generados y subidos (commit `Agrego tarea6_animacion...`).
-- [ ] Tarea 7: ejecutar `cargo run --release` en `tarea7_animacion`, revisar los GIF y subirlos.
+- [x] Tarea 7: GIF generados y subidos (commit `Agrego tarea7`).
+- [ ] **Siguiente:** animación del **Examen Parcial 01** (ver "Cómo pedir una animación nueva").
 - [ ] Ideas de animaciones futuras con el mismo estilo:
   - ~~Rotación de ejes: ver cómo desaparece el término `Bxy` al girar.~~ ✅ `tarea6_animacion`
   - Familias de cónicas confocales.
